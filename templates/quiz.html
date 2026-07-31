@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindTrace AI Quiz</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+
+</head>
+
+<body class="quiz-page">
+
+<div class="quiz-card">
+
+<h1>✍️ Mini Practice</h1>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<div id="result"></div>
+
+<button class="next-btn" onclick="nextQuestion()">
+Next Question →
+</button>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+
+question:"Which brackets are used for Python Lists?",
+
+options:["()","[]","{}","<>"],
+
+answer:1
+
+},
+
+{
+
+question:"Lists are...",
+
+options:[
+
+"Immutable",
+
+"Mutable",
+
+"Numbers",
+
+"Functions"
+
+],
+
+answer:1
+
+},
+
+{
+
+question:"First index of a list is?",
+
+options:["1","-1","0","2"],
+
+answer:2
+
+}
+
+];
+
+let current=0;
+
+let score=0;
+
+function loadQuestion(){
+
+document.getElementById("result").innerHTML="";
+
+document.querySelector(".next-btn").style.display="none";
+
+document.getElementById("question").innerHTML=
+quiz[current].question;
+
+let html="";
+
+quiz[current].options.forEach((opt,index)=>{
+
+html+=`
+
+<div class="option"
+
+onclick="checkAnswer(${index})">
+
+${opt}
+
+</div>
+
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+}
+
+function checkAnswer(choice){
+
+const correct=quiz[current].answer;
+
+if(choice===correct){
+
+score++;
+
+document.getElementById("result").innerHTML=
+
+"✅ Correct!";
+
+}
+
+else{
+
+document.getElementById("result").innerHTML=
+
+"❌ Incorrect";
+
+}
+
+document.querySelector(".next-btn").style.display="inline-block";
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<quiz.length){
+
+loadQuestion();
+
+}
+
+else{
+
+document.body.innerHTML=`
+
+<div class="quiz-card">
+
+<h1>🎉 Quiz Completed!</h1>
+
+<h2>Your Score: ${score}/${quiz.length}</h2>
+
+<h3>🏆 +100 XP Earned</h3>
+
+<a href="/">
+
+<button class="next-btn" style="display:block">
+
+Back Home
+
+</button>
+
+</a>
+
+</div>
+
+`;
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

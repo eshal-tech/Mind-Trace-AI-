@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindTrace Diagnosis</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="results-page">
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🧠 Learning Diagnosis</h1>
+
+        {% for topic in diagnosis %}
+
+        <p class="{{ topic.status }}">
+            {{ topic.icon }}
+            {{ topic.name }}
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="card">
+
+        <h2>📚 Today's Focus</h2>
+
+        <p><strong>{{ focus }}</strong></p>
+
+        <p>{{ reason }}</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>📅 Next Review</h2>
+
+        <p>{{ review }}</p>
+
+    </div>
+
+    <!-- START LEARNING BUTTON -->
+    <form action="/loading" method="GET">
+
+        <input
+            type="hidden"
+            name="topic"
+            value="{{ focus }}">
+
+        <button class="button" type="submit">
+            🚀 Start Today's Learning Session
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

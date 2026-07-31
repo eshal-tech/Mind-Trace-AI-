@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Assessment</title>
+
+   <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="assessment-page"> 
+
+<h1>🐍 Python Assessment</h1>
+
+<p align="center">
+Answer these questions honestly.<br>
+MindTrace is analysing your learning, not testing you.
+</p>
+
+<form action="/submit" method="POST">
+    <div class="question">
+    <label>Your Name</label>
+
+    <input
+        type="text"
+        name="student_name"
+        placeholder="Enter your name"
+        required
+    >
+</div>
+
+{% for q in questions %}
+
+<div class="question">
+
+<h3>🧠 Question {{ loop.index }} of {{ questions|length }}</h3>
+
+<p class="question-text">
+    {{ q.question }}
+</p>
+
+{% for option in q.options %}
+
+<label class="option">
+
+    <input
+        type="radio"
+        name="q{{ q.id }}"
+        value="{{ option }}"
+        required>
+
+    <span>{{ option }}</span>
+
+</label>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+<button type="submit">
+🧠 Analyse My Learning
+</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindTrace AI - Loading</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="loading-page">
+
+    <div class="loading-card">
+
+        <div class="brain">🧠</div>
+
+        <h1>MindTrace AI</h1>
+
+        <h2>Creating Your Personalized Lesson...</h2>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <div class="loading-status">
+            <p>✔ Analyzing Assessment</p>
+            <p>✔ Finding Weak Topics</p>
+            <p>⏳ Understanding Your Learning Style</p>
+            <p>○ Building Today's Lesson</p>
+            <p>○ Preparing Practice Questions</p>
+        </div>
+
+        <p class="quote">
+            Every learner is unique.<br>
+            We're creating a lesson just for you...
+        </p>
+
+    </div>
+
+    <script>
+        setTimeout(function () {
+
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = "/lesson";
+
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "topic";
+            input.value = "{{ topic }}";
+
+            form.appendChild(input);
+
+            document.body.appendChild(form);
+
+            form.submit();
+
+        }, 3500);
+    </script>
+
+</body>
+</html>

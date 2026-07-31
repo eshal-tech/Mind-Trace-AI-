@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MindTrace AI - Lesson</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="lesson-page">
+    <div class="power-btn" onclick="powerOff()">
+    ⏻
+</div>
+
+    <div class="container">
+
+    <div class="lesson-header">
+        <h1>🧠 MindTrace AI</h1>
+        <h2>{{ student_name }}'s Personalized Lesson</h2>
+    </div>
+
+    <div class="topic-card">
+
+        <h3>🧠 Weak Topic</h3>
+
+        <span class="topic-badge">
+            {{ topic }}
+        </span>
+
+    </div>
+
+    <div class="progress-card">
+
+    <h2>📈 Today's Progress</h2>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="progress-list">
+
+        <p>✅ Assessment Completed</p>
+        <p>✅ Personalized Lesson Generated</p>
+        <p>🟡 Mini Practice Pending</p>
+        <p>⚪ Challenge Yourself</p>
+
+    </div>
+
+    <div class="xp-box">
+        🏆 XP Earned: <strong>+50</strong>
+    </div>
+
+</div>
+
+
+<div class="lesson-card">
+
+    <h2>📚 Today's Learning Session</h2>
+
+        <div class="lesson-text">
+            {{ lesson | replace('\n','<br>') | safe }}
+        </div>
+
+    </div>
+
+    <div class="lesson-actions">
+
+    <button onclick="speakLesson()">
+        🔊 Listen
+    </button>
+
+    <a href="/quiz">
+        <button>
+            ✍️ Start Mini Practice
+        </button>
+    </a>
+
+    <a href="/">
+        <button>
+            ⏻ End Learning Session
+        </button>
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+function speakLesson() {
+
+    const lesson = document.querySelector(".lesson-text");
+
+    if (!lesson) {
+        alert("Lesson not found!");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        lesson.innerText
+    );
+
+    speech.lang = "en-US";
+    speech.rate = 1;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+}
+
+</script>
+<script>
+function powerOff(){
+
+    document.body.classList.add("fade-out");
+
+    setTimeout(function(){
+
+        window.location.href="/";
+
+    },600);
+
+}
+</script>
+
+</body>
+</html>
